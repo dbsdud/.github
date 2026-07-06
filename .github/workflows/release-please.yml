@@ -39,10 +39,11 @@ on:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    # release-please 공식 권장 권한: contents + pull-requests (write).
+    # 이 권한은 caller가 부여한 권한의 부분집합이어야 한다(초과 시 startup_failure).
     permissions:
       contents: write
       pull-requests: write
-      issues: write
     steps:
       - name: Mint GitHub App token
         id: app-token
