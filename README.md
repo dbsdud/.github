@@ -66,3 +66,31 @@ curl -fsSL https://raw.githubusercontent.com/dbsdud/.github/main/setup-release-p
 - PR 제목이 `type:`으로 시작하지 않으면 그 변경은 릴리스에서 조용히 누락된다.
 - 본문을 비우는 이유: PR 본문을 넣으면 본문 속 `fix: ...` 같은 줄이 별도 변경으로 잡힌다.
 - 호환되지 않는 변경은 제목에 `!`를 붙인다(`feat!: ...`).
+
+# Cloudflare Pages 중앙 설정
+
+정적 사이트를 같은 설정으로 Cloudflare Pages에 연결한다. 빌드는 GitHub에 설치한 Cloudflare 앱이 하므로 GitHub Actions 실행 시간을 쓰지 않고, 저장소에 비밀값을 넣지 않는다.
+
+## 처음 한 번
+
+1. https://github.com/settings/installations → **Cloudflare Workers and Pages** → Configure → Repository access에 저장소 추가. 새 사이트마다 추가한다.
+2. Cloudflare API 토큰 생성. 권한은 아래 세 가지만 준다.
+   - Account / **Cloudflare Pages: Edit**
+   - Zone / **Zone: Read** (`hwang.uno`만)
+   - Zone / **DNS: Edit** (`hwang.uno`만)
+3. 토큰을 복사한 뒤 이 컴퓨터에 저장: `mkdir -p ~/.config/cloudflare && (umask 077; pbpaste > ~/.config/cloudflare/pages-token)`
+
+## 사이트 연결
+
+프로젝트 폴더에서 실행한다. 다시 실행하면 설정만 맞춘다.
+
+```bash
+gh api -H "Accept: application/vnd.github.raw" repos/dbsdud/.github/contents/setup-cloudflare-pages.sh \
+  | bash -s -- --name uno-design --domain design.hwang.uno \
+    --build "bun run build" --output site/dist --env BUN_VERSION=1.5.0
+```
+
+- main이 바뀔 때만 배포한다. 다른 브랜치의 미리보기는 꺼서 머지 전 내용이 공개되지 않게 한다.
+- 프로젝트가 다른 저장소에 연결되어 있거나 주소가 이미 다른 곳을 가리키면 바꾸지 않고 멈춘다.
+- `--env`에는 비밀값을 넣지 않는다.
+- 확인: `python3 tests/setup-cloudflare-pages.test.py`
