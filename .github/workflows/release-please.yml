@@ -4,7 +4,7 @@ name: release-please (reusable)
 # 호출 예시는 templates/release.yml 참고.
 #
 # 인증: GitHub App 토큰을 매 실행마다 발급(actions/create-github-app-token).
-#   - App ID는 민감정보가 아니므로 아래 input 기본값에 박아둔다.
+#   - Client ID는 민감정보가 아니므로 아래 input 기본값에 박아둔다.
 #   - 비밀키(PEM)만 각 repo의 secret(RELEASE_PLEASE_APP_PRIVATE_KEY)으로 주입한다.
 #   - secrets: inherit 로 호출 repo의 secret을 그대로 전달받는다.
 #
@@ -15,11 +15,11 @@ name: release-please (reusable)
 on:
   workflow_call:
     inputs:
-      app-id:
-        description: "릴리스 봇 GitHub App의 App ID"
+      client-id:
+        description: "릴리스 봇 GitHub App의 Client ID"
         type: string
         required: false
-        default: "4182767"
+        default: "Iv23li60xi2nudITzTiN"
       config-file:
         description: "release-please 설정 파일 경로"
         type: string
@@ -49,7 +49,7 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ inputs.app-id }}
+          client-id: ${{ inputs.client-id }}
           private-key: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}
 
       - name: Run release-please

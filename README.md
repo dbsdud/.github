@@ -20,7 +20,7 @@
 릴리스 PR/태그가 **후속 워크플로(예: publish)를 트리거**할 수 있도록 App 토큰을 쓴다.
 (기본 `GITHUB_TOKEN`으로 만든 이벤트는 다른 워크플로를 트리거하지 못함)
 
-- App ID는 민감정보가 아니므로 재사용 워크플로의 `app-id` 기본값에 박아둔다.
+- Client ID는 민감정보가 아니므로 재사용 워크플로의 `client-id` 기본값에 박아둔다.
 - **비밀키(PEM)만** 각 repo의 secret `RELEASE_PLEASE_APP_PRIVATE_KEY`로 주입한다.
   - 개인 계정은 조직 공유 secret이 없으므로 repo마다 1회 주입 필요(스크립트가 자동화).
 
@@ -32,7 +32,7 @@
    - **Pull requests: Read and write**
    - **Issues: Read and write**
 3. "Where can this GitHub App be installed?" → **Only on this account**
-4. 생성 후: **App ID**를 재사용 워크플로의 `app-id` 기본값에 기입.
+4. 생성 후: **Client ID**를 재사용 워크플로의 `client-id` 기본값에 기입.
 5. "Generate a private key" → 받은 `.pem`을 안전하게 보관(repo secret 주입에 사용).
 6. **Install App** → 릴리스를 돌릴 repo들에 설치(All repositories 권장).
 
