@@ -13,7 +13,7 @@
 | `templates/release-please-config.json` | 단일 패키지용 설정 |
 | `templates/release-please-config.monorepo.json` | 멀티언어 모노레포용 설정 |
 | `templates/.release-please-manifest*.json` | 현재 버전 추적 파일 |
-| `setup-release-please.sh` | 새 프로젝트 온보딩(템플릿 복사 + secret 주입) |
+| `setup-release-please.sh` | 새 프로젝트 온보딩(템플릿 복사 + 머지 설정 + secret 주입) |
 
 ## 인증: GitHub App
 
@@ -59,6 +59,10 @@ curl -fsSL https://raw.githubusercontent.com/dbsdud/.github/main/setup-release-p
 2. 그 PR을 머지하면 → 태그 + GitHub Release 생성.
 3. (App 토큰 덕분에) 태그 push가 publish 같은 후속 워크플로를 트리거할 수 있다.
 
-> 이 계정 규칙: **squash 비허용 — merge commit + rebase만 허용.**
-> 머지 시 개별 커밋이 main에 보존되어 release-please가 모든 conventional 커밋을 읽는다.
-> 커밋이 전부 비표준이면 그 변경은 릴리스에서 조용히 누락되니, 커밋마다 `type:`을 지킬 것.
+## 머지 규칙
+
+**squash-merge만 허용한다.** 커밋 제목은 PR 제목(`PR_TITLE`), 본문은 비움(`BLANK`)이며 온보딩 스크립트가 설정한다.
+
+- PR 제목이 `type:`으로 시작하지 않으면 그 변경은 릴리스에서 조용히 누락된다.
+- 본문을 비우는 이유: PR 본문을 넣으면 본문 속 `fix: ...` 같은 줄이 별도 변경으로 잡힌다.
+- 호환되지 않는 변경은 제목에 `!`를 붙인다(`feat!: ...`).

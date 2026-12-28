@@ -4,6 +4,7 @@ set -euo pipefail
 # release-please를 새 프로젝트에 온보딩한다.
 #  1) 중앙 repo(dbsdud/.github)에서 템플릿을 내려받아 현재 프로젝트에 배치
 #  2) GitHub App 비밀키를 해당 repo의 secret으로 주입
+#  3) squash-merge만 허용하고 커밋 제목을 PR 제목으로 고정
 #
 # 사용법(프로젝트 루트에서 실행):
 #   curl -fsSL https://raw.githubusercontent.com/dbsdud/.github/main/setup-release-please.sh | bash -s -- --key ~/release-please-app.pem
@@ -12,6 +13,7 @@ set -euo pipefail
 
 CENTRAL_REPO="dbsdud/.github"
 MONOREPO=false
+DEFAULT_KEY="$HOME/.config/release-please/app.pem"
 KEY_PATH=""
 REPO=""
 FORCE=false
@@ -20,7 +22,7 @@ usage() {
   cat <<'EOF'
 사용법: setup-release-please.sh [옵션]
   --repo owner/name   대상 repo (생략 시 현재 디렉토리에서 자동 감지)
-  --key  path         GitHub App 비밀키(PEM) 파일 경로 (secret 주입에 사용)
+  --key  path         GitHub App 비밀키(PEM) 파일 경로 (기본값: ~/.config/release-please/app.pem)
   --monorepo          멀티언어 모노레포 템플릿 사용
   --force             기존 파일이 있어도 덮어쓰기
   -h, --help          도움말
@@ -75,7 +77,14 @@ else
   place "templates/.release-please-manifest.json" ".release-please-manifest.json"
 fi
 
+echo "머지 설정:"
+gh api --silent -X PATCH "repos/$REPO" \
+  -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
+  -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=BLANK
+echo "  + squash-merge만 허용, 커밋 제목은 PR 제목"
+
 echo "secret 주입:"
+if [[ -z "$KEY_PATH" && -f "$DEFAULT_KEY" ]]; then KEY_PATH="$DEFAULT_KEY"; fi
 if [[ -n "$KEY_PATH" ]]; then
   [[ -f "$KEY_PATH" ]] || { echo "  키 파일 없음: $KEY_PATH" >&2; exit 1; }
   gh secret set RELEASE_PLEASE_APP_PRIVATE_KEY --repo "$REPO" < "$KEY_PATH"
