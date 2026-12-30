@@ -2,16 +2,16 @@
 set -euo pipefail
 
 # release-please를 새 프로젝트에 온보딩한다.
-#  1) 중앙 repo(dbsdud/.github)에서 템플릿을 내려받아 현재 프로젝트에 배치
+#  1) 중앙 repo(hwang-uno/.github)에서 템플릿을 내려받아 현재 프로젝트에 배치
 #  2) GitHub App 비밀키를 해당 repo의 secret으로 주입
 #  3) squash-merge만 허용하고 커밋 제목을 PR 제목으로 고정
 #
 # 사용법(프로젝트 루트에서 실행):
-#   curl -fsSL https://raw.githubusercontent.com/dbsdud/.github/main/setup-release-please.sh | bash -s -- --key ~/release-please-app.pem
+#   curl -fsSL https://raw.githubusercontent.com/hwang-uno/.github/main/setup-release-please.sh | bash -s -- --key ~/release-please-app.pem
 # 또는 로컬에서:
 #   ./setup-release-please.sh [--repo owner/name] [--key path/to/app.pem] [--monorepo] [--force]
 
-CENTRAL_REPO="dbsdud/.github"
+CENTRAL_REPO="hwang-uno/.github"
 MONOREPO=false
 DEFAULT_KEY="$HOME/.config/release-please/app.pem"
 KEY_PATH=""

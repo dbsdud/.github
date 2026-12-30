@@ -1,6 +1,6 @@
 # release-please 중앙 설정
 
-내(`dbsdud`) 모든 프로젝트의 릴리스 자동화를 한 곳에서 관리한다.
+내(`hwang-uno`) 모든 프로젝트의 릴리스 자동화를 한 곳에서 관리한다.
 [release-please](https://github.com/googleapis/release-please)가 conventional commit을
 읽어 버전 산정 → release PR 생성 → 머지 시 태그/릴리스/CHANGELOG를 만든다.
 
@@ -42,11 +42,11 @@
 
 ```bash
 # 단일 패키지
-curl -fsSL https://raw.githubusercontent.com/dbsdud/.github/main/setup-release-please.sh \
+curl -fsSL https://raw.githubusercontent.com/hwang-uno/.github/main/setup-release-please.sh \
   | bash -s -- --key ~/release-please-app.pem
 
 # 멀티언어 모노레포
-curl -fsSL https://raw.githubusercontent.com/dbsdud/.github/main/setup-release-please.sh \
+curl -fsSL https://raw.githubusercontent.com/hwang-uno/.github/main/setup-release-please.sh \
   | bash -s -- --key ~/release-please-app.pem --monorepo
 ```
 
@@ -85,7 +85,7 @@ curl -fsSL https://raw.githubusercontent.com/dbsdud/.github/main/setup-release-p
 프로젝트 폴더에서 실행한다. 다시 실행하면 설정만 맞춘다.
 
 ```bash
-gh api -H "Accept: application/vnd.github.raw" repos/dbsdud/.github/contents/setup-cloudflare-pages.sh \
+gh api -H "Accept: application/vnd.github.raw" repos/hwang-uno/.github/contents/setup-cloudflare-pages.sh \
   | bash -s -- --name uno-design --domain design.hwang.uno \
     --build "bun run build" --output site/dist --env BUN_VERSION=1.5.0
 ```
